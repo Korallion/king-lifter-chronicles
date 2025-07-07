@@ -1,10 +1,6 @@
-import {useNavigation} from '@react-navigation/native';
 import {Button, ScrollView, Text, View} from 'react-native';
-import {MMKVLoader} from 'react-native-mmkv-storage';
 import {ExerciseHistory, Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
-
-const storage = new MMKVLoader().initialize();
 
 export default function Exercises() {
   const [workouts, setWorkouts] = useStorage('workouts', [] as Workout[]);
@@ -55,7 +51,7 @@ export default function Exercises() {
       <Button
         title={'Clear workout tags'}
         onPress={() => {
-          setExerciseTags([]);
+          setWorkoutTags([]);
         }}
       />
       <Button

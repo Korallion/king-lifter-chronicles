@@ -1,15 +1,8 @@
-import {StaticScreenProps, useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 import {Button, Text, TextInput, View} from 'react-native';
 import {ExerciseHistory, Workout} from '../types';
-import {MMKVLoader} from 'react-native-mmkv-storage';
 import {useStorage} from '../storage/mmkvStorage';
-
-const storage = new MMKVLoader().initialize();
-
-type Props = StaticScreenProps<{
-  addWorkout: (workout: Workout) => void;
-}>;
 
 const defaultWorkout: Workout = {
   name: 'workout',
@@ -18,14 +11,50 @@ const defaultWorkout: Workout = {
   tags: [],
 };
 
-export default function AddWorkout({route}: Props) {
+export default function AddWorkout() {
   const [workout, setWorkout] = useState(defaultWorkout);
-  const [exerciseHistory] = useStorage(
+
+  const [workouts, setWorkouts] = useStorage('workouts', [] as Workout[]);
+  const [exerciseHistory, setExerciseHistory] = useStorage(
     'exerciseHistory',
     {} as ExerciseHistory,
   );
+  const [workoutTags, setWorkoutTags] = useStorage(
+    'workoutTags',
+    [] as string[],
+  );
+  const [exerciseTags, setExerciseTags] = useStorage(
+    'exerciseTags',
+    [] as string[],
+  );
 
   const navigation = useNavigation();
+
+  function addWorkout(newWorkout: Workout) {
+    const newExerciseHistory = {...exerciseHistory};
+    const newExerciseTags = [];
+    for (const exercise of newWorkout.exercises) {
+      console.log('exercise: ', exercise);
+      newExerciseTags.push(...exercise.tags);
+      const historyEntry = {
+        date: newWorkout.time,
+        sets: exercise.sets,
+      };
+      if (exercise.name in newExerciseHistory) {
+        newExerciseHistory[exercise.name].workoutHistory.push(historyEntry);
+      } else {
+        newExerciseHistory[exercise.name] = {
+          name: exercise.name,
+          tags: exercise.tags,
+          workoutHistory: [historyEntry],
+        };
+      }
+    }
+    setWorkoutTags([...new Set([...workoutTags, ...newWorkout.tags])]);
+    setExerciseTags([...new Set([...exerciseTags, ...newExerciseTags])]);
+    setWorkouts([...workouts, newWorkout]);
+    setExerciseHistory(newExerciseHistory);
+  }
 
   function addExercise(exerciseName: string, exerciseTags?: string[]) {
     setWorkout(workout => ({
@@ -153,7 +182,7 @@ export default function AddWorkout({route}: Props) {
       <Button
         title={'Save workout'}
         onPress={() => {
-          route.params.addWorkout(workout);
+          addWorkout(workout);
           navigation.goBack();
         }}
       />

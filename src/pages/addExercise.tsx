@@ -2,11 +2,8 @@ import {useNavigation} from '@react-navigation/native';
 import type {StaticScreenProps} from '@react-navigation/native';
 import {useRef, useState} from 'react';
 import {Button, FlatList, Text, TextInput, View} from 'react-native';
-import {MMKVLoader} from 'react-native-mmkv-storage';
 import {ExerciseHistory} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
-
-const storage = new MMKVLoader().initialize();
 
 type Props = StaticScreenProps<{
   addExercise: (exerciseName: string, exerciseTags?: string[]) => void;

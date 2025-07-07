@@ -1,15 +1,12 @@
 import {useNavigation, type StaticScreenProps} from '@react-navigation/native';
 import {useState} from 'react';
 import {Button, Text, TextInput, View} from 'react-native';
-import {MMKVLoader} from 'react-native-mmkv-storage';
 import {useStorage} from '../storage/mmkvStorage';
 
 type Props = StaticScreenProps<{
   chosenTags: string[];
   setExerciseTags: (newTags: string[]) => void;
 }>;
-
-const storage = new MMKVLoader().initialize();
 
 export default function AddExerciseTags({route}: Props) {
   const [chosenTags, setChosenTags] = useState(route.params.chosenTags);
