@@ -14,7 +14,7 @@ export default function AddExercise({route}: Props) {
   const [exerciseTags, setExerciseTags] = useState<string[]>([]);
   const navigation = useNavigation();
   const inputRef = useRef<TextInput>(null);
-  const [exerciseHistory, setExerciseHistory] = useStorage(
+  const [exerciseHistory] = useStorage(
     'exerciseHistory',
     {} as ExerciseHistory,
   );

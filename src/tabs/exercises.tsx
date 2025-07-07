@@ -3,19 +3,13 @@ import {ExerciseHistory, Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
 
 export default function Exercises() {
-  const [workouts, setWorkouts] = useStorage('workouts', [] as Workout[]);
   const [exerciseHistory, setExerciseHistory] = useStorage(
     'exerciseHistory',
     {} as ExerciseHistory,
   );
-  const [exerciseTags, setExerciseTags] = useStorage(
-    'exerciseTags',
-    [] as string[],
-  );
-  const [workoutTags, setWorkoutTags] = useStorage(
-    'workoutTags',
-    [] as string[],
-  );
+  const setWorkouts = useStorage('workouts', [] as Workout[])[1];
+  const setExerciseTags = useStorage('exerciseTags', [] as string[])[1];
+  const setWorkoutTags = useStorage('workoutTags', [] as string[])[1];
 
   return (
     <ScrollView>
