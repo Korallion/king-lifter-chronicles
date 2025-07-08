@@ -9,8 +9,10 @@ import Workouts from '../tabs/workouts';
 import Exercises from '../tabs/exercises';
 import AddExerciseTags from '../pages/addExerciseTags';
 import AddWorkoutTags from '../pages/addWorkoutTags';
+import {TabBar} from './tabBar';
 
 export const BottomTabStack = createBottomTabNavigator({
+  tabBar: props => <TabBar {...props} />,
   screens: {
     Home,
     Workouts,

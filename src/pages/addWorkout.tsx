@@ -1,8 +1,10 @@
 import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
-import {Button, Text, TextInput, View} from 'react-native';
+import {Button, TextInput} from 'react-native';
 import {ExerciseHistory, Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
+import AppView from '../components/AppVIew';
+import AppText from '../components/AppText';
 
 const defaultWorkout: Workout = {
   name: 'workout',
@@ -67,7 +69,7 @@ export default function AddWorkout() {
   }
 
   return (
-    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+    <AppView style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
       <TextInput
         defaultValue="Workout"
         selectTextOnFocus
@@ -87,7 +89,7 @@ export default function AddWorkout() {
         }
       />
       {workout.tags.map((tag, index) => (
-        <View key={index}>
+        <AppView key={index}>
           <Button
             title={`${tag} X`}
             onPress={() =>
@@ -100,18 +102,18 @@ export default function AddWorkout() {
               })
             }
           />
-        </View>
+        </AppView>
       ))}
       {workout.exercises.map((exercise, index) => (
-        <View key={index}>
-          <Text>{`Name: ${exercise.name}`}</Text>
+        <AppView key={index}>
+          <AppText>{`Name: ${exercise.name}`}</AppText>
           {exercise.tags.map((tag, i) => (
-            <Text key={i}>{tag}</Text>
+            <AppText key={i}>{tag}</AppText>
           ))}
           {exercise.sets.map((set, i) => (
-            <View key={i}>
-              <Text>{`Reps: ${set.reps}`}</Text>
-              <Text>{`Weight: ${set.weight}`}</Text>
+            <AppView key={i}>
+              <AppText>{`Reps: ${set.reps}`}</AppText>
+              <AppText>{`Weight: ${set.weight}`}</AppText>
               <Button
                 title={'Modify set'}
                 onPress={() => {
@@ -140,7 +142,7 @@ export default function AddWorkout() {
                   setWorkout(newWorkout);
                 }}
               />
-            </View>
+            </AppView>
           ))}
           <Button
             title={'Add set'}
@@ -173,7 +175,7 @@ export default function AddWorkout() {
               });
             }}
           />
-        </View>
+        </AppView>
       ))}
       <Button
         title={'Add exercise'}
@@ -187,6 +189,6 @@ export default function AddWorkout() {
         }}
       />
       <Button title={'Discard workout'} onPress={() => navigation.goBack()} />
-    </View>
+    </AppView>
   );
 }

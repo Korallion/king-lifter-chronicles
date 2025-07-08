@@ -1,9 +1,11 @@
 import {useNavigation} from '@react-navigation/native';
 import type {StaticScreenProps} from '@react-navigation/native';
 import {useRef, useState} from 'react';
-import {Button, FlatList, Text, TextInput, View} from 'react-native';
+import {Button, FlatList, TextInput} from 'react-native';
 import {ExerciseHistory} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
+import AppView from '../components/AppVIew';
+import AppText from '../components/AppText';
 
 type Props = StaticScreenProps<{
   addExercise: (exerciseName: string, exerciseTags?: string[]) => void;
@@ -20,8 +22,8 @@ export default function AddExercise({route}: Props) {
   );
 
   return (
-    <View>
-      <Text>Exercise Select</Text>
+    <AppView>
+      <AppText>Exercise Select</AppText>
       <TextInput
         ref={inputRef}
         defaultValue="type new exercise name"
@@ -29,7 +31,7 @@ export default function AddExercise({route}: Props) {
         onChangeText={text => setExerciseName(text)}
         onPress={() => inputRef?.current?.clear()}
       />
-      <Text>Tags</Text>
+      <AppText>Tags</AppText>
       <Button
         title={'Add tags'}
         onPress={() =>
@@ -63,7 +65,7 @@ export default function AddExercise({route}: Props) {
       />
       <FlatList
         renderItem={({item}) => (
-          <View>
+          <AppView>
             <Button
               title={item.name}
               onPress={() => {
@@ -71,10 +73,10 @@ export default function AddExercise({route}: Props) {
                 navigation.goBack();
               }}
             />
-          </View>
+          </AppView>
         )}
         data={Object.values(exerciseHistory)}
       />
-    </View>
+    </AppView>
   );
 }

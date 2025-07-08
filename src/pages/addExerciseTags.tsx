@@ -1,7 +1,9 @@
 import {useNavigation, type StaticScreenProps} from '@react-navigation/native';
 import {useState} from 'react';
-import {Button, Text, TextInput, View} from 'react-native';
+import {Button, TextInput} from 'react-native';
 import {useStorage} from '../storage/mmkvStorage';
+import AppView from '../components/AppVIew';
+import AppText from '../components/AppText';
 
 type Props = StaticScreenProps<{
   chosenTags: string[];
@@ -16,8 +18,8 @@ export default function AddExerciseTags({route}: Props) {
   const [exerciseTags] = useStorage('exerciseTags', [] as string[]);
 
   return (
-    <View>
-      <Text>Used Tags</Text>
+    <AppView>
+      <AppText>Used Tags</AppText>
       {chosenTags.map((tag, index) => (
         <Button
           title={tag}
@@ -28,7 +30,7 @@ export default function AddExerciseTags({route}: Props) {
           }
         />
       ))}
-      <Text>New Tag Name</Text>
+      <AppText>New Tag Name</AppText>
       <TextInput
         selectTextOnFocus
         defaultValue={'Add new workout tag name here'}
@@ -41,7 +43,7 @@ export default function AddExerciseTags({route}: Props) {
           setNewTagText('');
         }}
       />
-      <Text>Availale Tags</Text>
+      <AppText>Availale Tags</AppText>
       {exerciseTags
         .filter(exerciseTag => !chosenTags.includes(exerciseTag))
         .map((exerciseTag, index) => (
@@ -58,6 +60,6 @@ export default function AddExerciseTags({route}: Props) {
           navigation.goBack();
         }}
       />
-    </View>
+    </AppView>
   );
 }

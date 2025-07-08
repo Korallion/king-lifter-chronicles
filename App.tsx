@@ -21,6 +21,7 @@ import {
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
 import {RootStack} from './src/navigation/navigationStack';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 const Navigation = createStaticNavigation(RootStack);
 
@@ -41,7 +42,11 @@ function App(): React.JSX.Element {
    * https://github.com/react-native-community/discussions-and-proposals/discussions/827
    */
 
-  return <Navigation />;
+  return (
+    <SafeAreaProvider>
+      <Navigation />
+    </SafeAreaProvider>
+  );
 }
 
 const styles = StyleSheet.create({

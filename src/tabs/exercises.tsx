@@ -1,6 +1,9 @@
-import {Button, ScrollView, Text, View} from 'react-native';
+import {Button, ScrollView} from 'react-native';
 import {ExerciseHistory, Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
+import {colors} from '../constants';
+import AppText from '../components/AppText';
+import AppView from '../components/AppVIew';
 
 export default function Exercises() {
   const [exerciseHistory, setExerciseHistory] = useStorage(
@@ -12,28 +15,28 @@ export default function Exercises() {
   const setWorkoutTags = useStorage('workoutTags', [] as string[])[1];
 
   return (
-    <ScrollView>
-      <Text>Exercise History</Text>
+    <ScrollView style={{backgroundColor: colors.background}}>
+      <AppText>Exercise History</AppText>
       {Object.keys(exerciseHistory).map((value, index) => {
         const history = exerciseHistory[value];
         return (
-          <View key={index}>
-            <Text>{history.name}</Text>
+          <AppView key={index}>
+            <AppText>{history.name}</AppText>
             {history.workoutHistory.map((entry, entryIndex) => {
               const date = new Date(entry.date);
               return (
-                <View key={entryIndex}>
-                  <Text>{`date: ${date.getDay()}/${date.getMonth()}/${date.getFullYear()}`}</Text>
+                <AppView key={entryIndex}>
+                  <AppText>{`date: ${date.getDay()}/${date.getMonth()}/${date.getFullYear()}`}</AppText>
                   {entry.sets.map((set, setIndex) => (
-                    <View key={setIndex}>
-                      <Text>{`reps: ${set.reps}`}</Text>
-                      <Text>{`weight: ${set.weight}`}</Text>
-                    </View>
+                    <AppView key={setIndex}>
+                      <AppText>{`reps: ${set.reps}`}</AppText>
+                      <AppText>{`weight: ${set.weight}`}</AppText>
+                    </AppView>
                   ))}
-                </View>
+                </AppView>
               );
             })}
-          </View>
+          </AppView>
         );
       })}
       <Button
