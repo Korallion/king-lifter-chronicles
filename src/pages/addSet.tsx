@@ -1,8 +1,10 @@
 import {useNavigation, type StaticScreenProps} from '@react-navigation/native';
 import {useState} from 'react';
-import {Button, TextInput} from 'react-native';
-import AppView from '../components/AppVIew';
+import {TextInput} from 'react-native';
+import AppView from '../components/AppView';
 import AppText from '../components/AppText';
+import AppButton from '../components/AppButton';
+import AppScreen from '../components/AppScreen';
 
 type Props = StaticScreenProps<{
   addSet: (reps: number, weight: number) => void;
@@ -15,7 +17,7 @@ export default function AddSet({route}: Props) {
   const [weight, setWeight] = useState(route.params.defaultWeight ?? 0);
   const navigation = useNavigation();
   return (
-    <AppView>
+    <AppScreen>
       <AppText>Exercise: Name of exercise here</AppText>
       <AppText>Reps</AppText>
       <TextInput
@@ -29,13 +31,13 @@ export default function AddSet({route}: Props) {
         defaultValue={String(weight)}
         onChangeText={text => setWeight(Number(text))}
       />
-      <Button
+      <AppButton
         title="Submit"
         onPress={() => {
           route.params.addSet(reps, weight);
           navigation.goBack();
         }}
       />
-    </AppView>
+    </AppScreen>
   );
 }

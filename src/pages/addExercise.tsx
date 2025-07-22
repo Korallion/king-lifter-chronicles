@@ -1,11 +1,13 @@
 import {useNavigation} from '@react-navigation/native';
 import type {StaticScreenProps} from '@react-navigation/native';
 import {useRef, useState} from 'react';
-import {Button, FlatList, TextInput} from 'react-native';
+import {FlatList, TextInput} from 'react-native';
 import {ExerciseHistory} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
-import AppView from '../components/AppVIew';
+import AppView from '../components/AppView';
 import AppText from '../components/AppText';
+import AppButton from '../components/AppButton';
+import AppScreen from '../components/AppScreen';
 
 type Props = StaticScreenProps<{
   addExercise: (exerciseName: string, exerciseTags?: string[]) => void;
@@ -22,7 +24,7 @@ export default function AddExercise({route}: Props) {
   );
 
   return (
-    <AppView>
+    <AppScreen>
       <AppText>Exercise Select</AppText>
       <TextInput
         ref={inputRef}
@@ -32,7 +34,7 @@ export default function AddExercise({route}: Props) {
         onPress={() => inputRef?.current?.clear()}
       />
       <AppText>Tags</AppText>
-      <Button
+      <AppButton
         title={'Add tags'}
         onPress={() =>
           navigation.navigate('AddExerciseTags', {
@@ -44,7 +46,7 @@ export default function AddExercise({route}: Props) {
         }
       />
       {exerciseTags.map((tag, index) => (
-        <Button
+        <AppButton
           title={tag}
           key={index}
           onPress={() => {
@@ -56,7 +58,7 @@ export default function AddExercise({route}: Props) {
           }}
         />
       ))}
-      <Button
+      <AppButton
         title="Submit"
         onPress={() => {
           route.params.addExercise(exerciseName, exerciseTags);
@@ -66,7 +68,7 @@ export default function AddExercise({route}: Props) {
       <FlatList
         renderItem={({item}) => (
           <AppView>
-            <Button
+            <AppButton
               title={item.name}
               onPress={() => {
                 route.params.addExercise(item.name);
@@ -77,6 +79,6 @@ export default function AddExercise({route}: Props) {
         )}
         data={Object.values(exerciseHistory)}
       />
-    </AppView>
+    </AppScreen>
   );
 }

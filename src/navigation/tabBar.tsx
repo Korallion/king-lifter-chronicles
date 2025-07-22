@@ -1,9 +1,9 @@
 import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {PlatformPressable} from '@react-navigation/elements';
 import {useLinkBuilder} from '@react-navigation/native';
-import {Image} from 'react-native';
+import {Image, Pressable} from 'react-native';
 import {colors} from '../constants';
-import AppView from '../components/AppVIew';
+import AppView from '../components/AppView';
 import AppText from '../components/AppText';
 
 const iconSource = [
@@ -49,12 +49,15 @@ export function TabBar({state, descriptors, navigation}: BottomTabBarProps) {
         // };
 
         return (
-          <PlatformPressable
-            href={buildHref(route.name, route.params)}
+          <Pressable
+            key={index}
+            // href={buildHref(route.name, route.params)}
             accessibilityState={isFocused ? {selected: true} : {}}
             accessibilityLabel={options.tabBarAccessibilityLabel}
             testID={options.tabBarButtonTestID}
             onPress={onPress}
+            // pressColor="transparent"
+            // pressOpacity={0}
             // onLongPress={onLongPress}
             style={{
               flex: 1,
@@ -62,13 +65,8 @@ export function TabBar({state, descriptors, navigation}: BottomTabBarProps) {
               flexDirection: 'column',
               alignContent: 'center',
               justifyContent: 'center',
-              backgroundColor: isFocused
-                ? colors.lightBackground
-                : colors.background,
-              borderWidth: 1,
-              borderColor: isFocused
-                ? colors.brightHighlight
-                : colors.highlight,
+              backgroundColor: colors.background,
+              borderRadius: '100%',
             }}>
             <Image
               style={{
@@ -86,7 +84,7 @@ export function TabBar({state, descriptors, navigation}: BottomTabBarProps) {
               }}>
               {label}
             </AppText>
-          </PlatformPressable>
+          </Pressable>
         );
       })}
     </AppView>

@@ -1,27 +1,30 @@
 import {useNavigation} from '@react-navigation/native';
-import {Button, ScrollView} from 'react-native';
+import {ScrollView} from 'react-native';
 import {Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
 import {colors} from '../constants';
 import AppText from '../components/AppText';
-import AppView from '../components/AppVIew';
+import AppView from '../components/AppView';
+import AppButton from '../components/AppButton';
+import AppScrollView from '../components/AppScrollView';
 
 export default function Workouts() {
   const [workouts, setWorkouts] = useStorage('workouts', [] as Workout[]);
   const navigation = useNavigation();
 
   return (
-    <ScrollView style={{backgroundColor: colors.background}}>
-      <Button
+    <AppScrollView>
+      <AppButton
         title={'Register workout'}
-        onPress={() => navigation.navigate('AddWorkout')}></Button>
+        onPress={() => navigation.navigate('AddWorkout')}
+      />
       <AppText>Workout History</AppText>
       {workouts.map((workout, index) => {
         return (
           <AppView key={index}>
             <AppText>Workout name: {workout.name}</AppText>
             <AppText>Num exercises: {workout.exercises.length}</AppText>
-            <Button
+            <AppButton
               title={'delete workout'}
               onPress={() => {
                 const newWorkouts = [...workouts];
@@ -32,6 +35,6 @@ export default function Workouts() {
           </AppView>
         );
       })}
-    </ScrollView>
+    </AppScrollView>
   );
 }

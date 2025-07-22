@@ -1,9 +1,11 @@
-import {Button, ScrollView} from 'react-native';
+import {ScrollView} from 'react-native';
 import {ExerciseHistory, Workout} from '../types';
 import {useStorage} from '../storage/mmkvStorage';
 import {colors} from '../constants';
 import AppText from '../components/AppText';
-import AppView from '../components/AppVIew';
+import AppView from '../components/AppView';
+import AppButton from '../components/AppButton';
+import AppScrollView from '../components/AppScrollView';
 
 export default function Exercises() {
   const [exerciseHistory, setExerciseHistory] = useStorage(
@@ -15,7 +17,7 @@ export default function Exercises() {
   const setWorkoutTags = useStorage('workoutTags', [] as string[])[1];
 
   return (
-    <ScrollView style={{backgroundColor: colors.background}}>
+    <AppScrollView>
       <AppText>Exercise History</AppText>
       {Object.keys(exerciseHistory).map((value, index) => {
         const history = exerciseHistory[value];
@@ -39,30 +41,30 @@ export default function Exercises() {
           </AppView>
         );
       })}
-      <Button
+      <AppButton
         title={'Clear workouts'}
         onPress={() => {
           setWorkouts([]);
         }}
       />
-      <Button
+      <AppButton
         title={'Clear workout tags'}
         onPress={() => {
           setWorkoutTags([]);
         }}
       />
-      <Button
+      <AppButton
         title={'Clear exercises'}
         onPress={() => {
           setExerciseHistory({});
         }}
       />
-      <Button
+      <AppButton
         title={'Clear exercise tags'}
         onPress={() => {
           setExerciseTags([]);
         }}
       />
-    </ScrollView>
+    </AppScrollView>
   );
 }
